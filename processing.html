@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html> 
+<script>
+     let a=prompt("Введите ваш возраст числом");
+     switch (true)
+{ 
+    case (a>=0&&a<=12):alert("Вы ребенок");
+        break;
+    case (a>=12&&a<=18):alert("Вы подросток");
+        break;
+    case (a>=18&&a<=60):alert("Вы взрослый");
+        break;
+    case (a>60):alert("Вы пенсионер");
+        break;
+    default:alert("Введено некорректное значение");
+}   
+ </script>
+
+<script>
+    let ch=parseInt(prompt("Введите число от 0 до 9"));
+    switch (ch)
+{ 
+    case (0):alert(")");
+    break;
+    case (1):alert("!");
+    break;
+    case (2):alert("@");
+    break;
+    case (3):alert("#");
+    break;
+    case (4):alert("$");
+    break;
+    case (5):alert("%");
+    break;
+    case (6):alert("^");
+    break;
+    case (7):alert("&");
+    break;
+    case (8):alert("*");
+    break;
+    case (9):alert("(");
+    break;
+    default:alert("Введено некорректное значение");
+}   
+ </script>
+
+<script>   
+    { 
+    let threech=parseInt(prompt("Введите трёхзначное число"));
+    let a=parseInt(threech/100);
+    let b=parseInt((threech-a*100)/10);
+    let c=parseInt(threech-a*100-b*10);
+    if ((a==b)||(b==c)||(a==c))
+    alert("В введённом числе есть одинаковые цифры");
+    else 
+    alert("В введённом числе нет одинаковых цифр");
+    }
+</script>
+    
+    <script> 
+        {
+        let year=parseInt(prompt("Введите год"));
+        if((year%400==0)||((year%4==0)&&(year%100!=0)))
+        alert("Данный год високосный")
+        else
+        alert("Данный год не является високосным");
+        }
+    </script>
+    
+     <script> 
+        {
+        let fivenumbers=parseInt(prompt("Введите пятизначное число"));
+            let a = parseInt(fivenumbers / 10000);
+            let b = parseInt((fivenumbers - a * 10000) / 1000);
+            let c = parseInt((fivenumbers - a * 10000 - b * 1000) / 100);
+            let d = parseInt((fivenumbers - a * 10000 - b * 1000 - c * 100) / 10);
+            let e = parseInt(fivenumbers - a * 10000 - b * 1000 - c * 100 - d * 10);
+        if ((a==e)&&(b==d))
+    alert("Число является палиндромом")
+    else 
+    alert("Число не является палиндромом");
+        }
+    </script>
+    
+    <script> 
+        {
+            let amount = parseInt(prompt("Введите количество USD"));
+            alert("У вас " + amount + " долларов");
+            let USD = 1;
+            let EUR = parseFloat(amount*0.8956);
+            let AZN = parseFloat(amount*1.7);
+            let UAN = parseFloat(amount*7.01);
+            let string = prompt("Введите название валюты, в которую хотите перевести (EUR/AZN/UAN)");
+    switch (string)
+        { 
+    case ("EUR"):alert("Это " + EUR + " евро");
+    break;
+    case ("AZN"):alert("Это " + AZN + " азербайжэанских манатов");
+    break;
+    case ("UAN"):alert("Это " + UAN + " китайских юаней");
+    break;
+    default:alert("В выбранную валюту невозможно перевести");     
+        }
+        }
+    </script>
+    
+    <script>
+        {
+            let summ = parseInt(prompt("Введите сумму покупки"));
+            let smallskidka;
+            let middleskidka;
+            let bigskidka;
+            if ((summ>=200)&&(summ<300))
+                {
+            smallskidka = parseInt(summ-summ*0.03);
+            alert("Сумма к оплате со скидкой " + smallskidka);
+                }
+            if ((summ>=300)&&(summ<500))
+                {
+            middleskidka = parseInt(summ-summ*0.05);
+            alert("Сумма к оплате со скидкой " + middleskidka);
+                }
+            if (summ>=500)
+                {
+            bigskidka = parseInt(summ-summ*0.07);
+            alert("Сумма к оплате со скидкой " + bigskidka);
+                }
+        }
+    </script>
+    
+    <script>
+        {
+            let dlinaokr = parseFloat(prompt("Введите длину окружности"));
+            let perimetrkv = parseFloat(prompt("Введите периметр квадрата"));
+            
+            let diametr = parseFloat(dlinaokr/3.14);
+            let storonakv = parseFloat(perimetrkv/4);
+            
+            if (diametr<=storonakv)
+            alert("Окружность может поместиться в заданный квадрат");
+            else
+            alert("Окружность не может поместиться в заданный квадрат");    
+        }
+    </script>
+    
+    <script>
+    let count = 0;
+    
+    let first = prompt("Сколько месяцев в високосном году? A-11 B-12 C-13");
+    if (first === "B")
+    count = count+1;
+        
+    let second = prompt("Сколько сантиметров в метре? A-10 B-100 C-1000");    
+    if (second === "B")
+    count = count+1;
+
+        
+    let third = prompt("Сколько дней в одной неделе? A-5 B-7 C-10");    
+    if (third === "B")
+    count = count+1;
+        
+    alert("У вас " + count*2 + " баллов");
+    </script>
+    
+    <script>
+    function getNextDate(day, month, year) {
+    const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
+    daysInMonth[1] = 29;
+  }
+
+  day++;
+
+  if (day > daysInMonth[month - 1]) {
+    day = 1;
+    month++;
+  }
+
+  if (month > 12) {
+    month = 1;
+    year++;
+  }
+
+  return { day, month, year };
+}
+
+const day = parseInt(prompt("Введите день:"));
+const month = parseInt(prompt("Введите месяц:"));
+const year = parseInt(prompt("Введите год:"));
+
+const nextDate = getNextDate(day, month, year);
+
+alert(`Следующая дата: ${nextDate.day}.${nextDate.month}.${nextDate.year}`);
+    </script>
+    
+</html>
